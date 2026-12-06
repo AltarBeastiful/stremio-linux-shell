@@ -64,6 +64,7 @@ for row in "${rows[@]}"; do
     -v "$OUT_DIR/$codename:/out" \
     -e "CARGO_FEATURE=$feature" \
     -e "UBUNTU_VERSION=$version" \
+    -e "STREMIO_LOCALEDIR=/usr/share/locale" \
     "stremio-deb-build:$codename" \
     bash -c 'set -euo pipefail
       # Build out-of-tree: /src is read-only so the host tree stays clean.

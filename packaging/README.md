@@ -28,7 +28,7 @@ safe lower bound.
 | resolute 26.04 LTS | supported to 2031-05 | 4.22.4 | 1.9.0 | 2.52.3 |
 | stonking 26.10 | supported to 2027-07 | 4.24.1 | 1.10.0 | 2.52.6 |
 
-Each target selects a Cargo feature set (`api-4_14`, `api-4_22`) pinning the
+Each target selects a Cargo feature set (`api-4_14`, `api-4_20`) pinning the
 GTK/libadwaita/WebKitGTK API levels to what that release actually ships.
 Building with a higher API level than the target ships produces a binary that
 fails at runtime on that target.
@@ -37,7 +37,7 @@ The sets are named after API levels, not distributions: the crate has no opinion
 about Ubuntu, and the Flatpak builds with `default` features and should not
 appear to depend on an Ubuntu release. `releases.json` owns the
 release → API-set mapping, so several releases can share a set (Ubuntu 26.10
-ships GTK 4.24 and reuses `api-4_22`) and a non-Ubuntu target can be added
+ships GTK 4.24 and reuses `api-4_20`) and a non-Ubuntu target can be added
 later without renaming anything.
 
 ### Deliberately excluded

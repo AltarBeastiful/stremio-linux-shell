@@ -88,6 +88,9 @@ jobs:
       # correctly moves users forward instead of looking like a downgrade. It
       # also keeps the canonical name_version_arch.deb layout apt expects.
       - name: Build deb package
+        env:
+          # Where the deb installs the message catalogs (see src/main.rs).
+          STREMIO_LOCALEDIR: /usr/share/locale
         run: |
           packaging/stage-deb-data.sh
           cargo deb --deb-revision "1~ubuntu${{ matrix.target.version }}" \

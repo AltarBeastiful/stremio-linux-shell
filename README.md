@@ -72,12 +72,12 @@ To build one locally for the release you are on:
 ```bash
 cargo install cargo-deb --locked
 packaging/stage-deb-data.sh
-# on 24.04; use --features api-4_22 and 1~ubuntu26.04 on 26.04
-cargo deb --deb-revision "1~ubuntu24.04" -- --no-default-features --features api-4_14
+# on 24.04; use --features api-4_20 and 1~ubuntu26.04 on 26.04
+STREMIO_LOCALEDIR=/usr/share/locale cargo deb --deb-revision "1~ubuntu24.04" -- --no-default-features --features api-4_14
 sudo apt install ./target/debian/stremio_*.deb
 ```
 
-The feature set must match the GTK your release ships (`api-4_14` for 24.04, `api-4_22` for 26.04 and 26.10;
+The feature set must match the GTK your release ships (`api-4_14` for 24.04, `api-4_20` for 26.04 and 26.10;
 see `[features]` in `Cargo.toml` and the mapping in
 [`packaging/releases.json`](packaging/releases.json)). Building with a newer set than your system
 ships compiles fine and then fails at runtime.
